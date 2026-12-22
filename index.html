@@ -1,0 +1,426 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Ôn tập Tin học đại cương với 300 câu hỏi trắc nghiệm có đáp án: luyện tập theo chương, thi thử có tính giờ và xem lại bài làm.">
+  <title>ônthi.tin — Ôn tập Tin học đại cương</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='18' fill='%232356e8'/%3E%3Cpath d='M19 32.5l9 9 17-19' fill='none' stroke='%23fff' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/%3E%3Ccircle cx='49' cy='17' r='5' fill='%23ff9a4d'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <!-- Bộ icon nội tuyến, không cần thư viện ngoài -->
+  <svg class="svg-sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-monitor" viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2.5"/><path d="M8 20.5h8M12 16.5v4"/></symbol>
+    <symbol id="i-document" viewBox="0 0 24 24"><path d="M14 2.5H6.5a2 2 0 0 0-2 2v15a2 2 0 0 0 2 2h11a2 2 0 0 0 2-2V8z"/><path d="M14 2.5V8h5.5M8 13h8M8 17h5"/></symbol>
+    <symbol id="i-sheet" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M3 9h18M3 15h18M9 3v18M15 3v18"/></symbol>
+    <symbol id="i-arrow-right" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+    <symbol id="i-chevron-down" viewBox="0 0 24 24"><path d="M5 9l7 7 7-7"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.8v14.4a1 1 0 0 0 1.5.86l12-7.2a1 1 0 0 0 0-1.72l-12-7.2A1 1 0 0 0 7 4.8z" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M4.5 12.5l5 5 10-11"/></symbol>
+    <symbol id="i-check-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12.3l2.8 2.8L16.3 9"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+    <symbol id="i-x-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+    <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5.5 21V4M5.5 4.5h11l-2 4 2 4h-11"/></symbol>
+    <symbol id="i-bookmark" viewBox="0 0 24 24"><path d="M6.5 3.5h11a1 1 0 0 1 1 1v16l-6.5-4-6.5 4v-16a1 1 0 0 1 1-1z"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.6"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.6"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.6"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3.5 12a8.5 8.5 0 1 0 2.6-6.1L3.5 8.5"/><path d="M3.5 3.5v5h5M12 7.5V12l3 2"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16M9 7V4.5h6V7M6.5 7l1 13h9l1-13M10 11v5.5M14 11v5.5"/></symbol>
+    <symbol id="i-rotate" viewBox="0 0 24 24"><path d="M20 4.5v5h-5M4 19.5v-5h5"/><path d="M19.2 9.5A8 8 0 0 0 5.3 7M4.8 14.5A8 8 0 0 0 18.7 17"/></symbol>
+    <symbol id="i-sparkles" viewBox="0 0 24 24"><path d="M11 3.5l1.9 5.1 5.1 1.9-5.1 1.9L11 17.5l-1.9-5.1L4 10.5l5.1-1.9L11 3.5zM19 15.5l.8 2.2 2.2.8-2.2.8L19 21.5l-.8-2.2-2.2-.8 2.2-.8.8-2.2z"/></symbol>
+    <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v5.5M12 7.5v.2"/></symbol>
+    <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.2" fill="currentColor" stroke="none"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M7 4h10v5.5a5 5 0 0 1-10 0V4zM7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11M12 14.5V18M8.5 20.5h7M9.5 18h5"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15.5H6.5A2.5 2.5 0 0 0 4 21V5.5zM4 18.5A2.5 2.5 0 0 1 6.5 16H20M8 7.5h8M8 11h5"/></symbol>
+    <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5l9.5 16.5h-19L12 3.5zM12 9.5v4.5M12 17.2v.2"/></symbol>
+    <symbol id="i-zap" viewBox="0 0 24 24"><path d="M13 2.5L4.5 13.5H11l-1 8 8.5-11H12l1-8z"/></symbol>
+    <symbol id="i-exit" viewBox="0 0 24 24"><path d="M9.5 4H5.5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h4M15 8l4 4-4 4M19 12H9"/></symbol>
+    <symbol id="i-home" viewBox="0 0 24 24"><path d="M3.5 11L12 3.5l8.5 7.5M5.5 9.5V20h13V9.5M9.5 20v-6h5v6"/></symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4 20h4l11-11-4-4L4 16v4zM13 7l4 4"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M8.5 6.5h12M8.5 12h12M8.5 17.5h12M4 6.5h.2M4 12h.2M4 17.5h.2"/></symbol>
+  </svg>
+
+  <div id="app">
+    <!-- ===================== HEADER TRANG CHỦ ===================== -->
+    <header class="site-header" id="siteHeader">
+      <div class="container header-inner">
+        <a class="brand" href="#" data-action="home" aria-label="ônthi.tin — về trang chủ">
+          <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><i></i></span>
+          <span class="brand-name">ônthi<span>.tin</span></span>
+        </a>
+        <nav class="main-nav" aria-label="Điều hướng chính">
+          <a href="#top" data-action="home" class="is-active">Trang chủ</a>
+          <a href="#chapters">Chương trình</a>
+          <button type="button" data-action="open-setup" data-mode="exam" data-scope="all">Thi thử</button>
+          <a href="#history">Lịch sử</a>
+        </nav>
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary btn-sm" data-action="open-setup" data-scope="all">
+            <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+            <span>Luyện tập ngay</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- ===================== TRANG CHỦ ===================== -->
+    <main id="homeView" class="view">
+      <a id="top"></a>
+      <section class="hero">
+        <div class="hero-bg" aria-hidden="true"><span class="orb orb-1"></span><span class="orb orb-2"></span><span class="hero-dots"></span></div>
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <span class="pill-badge"><i class="live-dot"></i> Bộ đề ôn tập · 300 câu hỏi · Có đáp án đầy đủ</span>
+            <h1>Ôn trọn <span class="hl">Tin học đại cương</span><br>tự tin chạm <span class="hl hl-warm">điểm 10</span>.</h1>
+            <p class="hero-desc">Luyện tập theo từng chương, thi thử như thi thật với đồng hồ tính giờ và xem lại đáp án ngay sau khi nộp bài. Mọi tiến độ được lưu tự động trên thiết bị của bạn.</p>
+            <div class="hero-cta">
+              <button type="button" class="btn btn-primary btn-lg" id="heroStartBtn" data-action="open-setup" data-scope="all">
+                <svg class="icon" aria-hidden="true"><use href="#i-play"></use></svg>
+                Bắt đầu luyện tập
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" id="heroExamBtn" data-action="open-setup" data-mode="exam" data-scope="all">
+                <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+                Thi thử có tính giờ
+              </button>
+            </div>
+            <ul class="hero-points" aria-label="Điểm nổi bật">
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>Chấm điểm tức thì</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>Lưu tiến độ tự động</li>
+              <li><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg>Dùng tốt trên điện thoại</li>
+            </ul>
+            <!-- Khối làm tiếp bài đang dở (JS bật khi có dữ liệu) -->
+            <div class="resume-banner" id="resumeBanner" hidden></div>
+          </div>
+
+          <div class="hero-stage" aria-hidden="true">
+            <div class="stage-ring ring-1"></div>
+            <div class="stage-ring ring-2"></div>
+            <div class="mock-card">
+              <div class="mock-top">
+                <span class="mock-chip">Câu 12</span>
+                <span class="mock-tag">Chương 1 · Hệ điều hành</span>
+              </div>
+              <p class="mock-question">Thuộc tính nào làm cho tệp không hiển thị trong điều kiện bình thường?</p>
+              <div class="mock-option"><span class="mock-letter">A</span> Archive</div>
+              <div class="mock-option is-correct"><span class="mock-letter">B</span> Hidden <svg class="icon"><use href="#i-check"></use></svg></div>
+              <div class="mock-option"><span class="mock-letter">C</span> Read-only</div>
+              <div class="mock-option"><span class="mock-letter">D</span> System</div>
+              <div class="mock-foot">
+                <span class="mock-dots"><i></i><i></i><i></i><i class="on"></i><i></i><i></i></span>
+                <span class="mock-progress-text">Tiến độ <strong>12/20</strong></span>
+              </div>
+            </div>
+            <div class="float-card float-correct">
+              <span class="float-ico float-ico-green"><svg class="icon"><use href="#i-check"></use></svg></span>
+              <span><strong>Chính xác!</strong><small>+1 điểm · Hidden</small></span>
+            </div>
+            <div class="float-card float-timer">
+              <span class="float-ico float-ico-blue"><svg class="icon"><use href="#i-clock"></use></svg></span>
+              <span><strong>24:18</strong><small>Thời gian còn lại</small></span>
+            </div>
+            <div class="float-pill"><svg class="icon"><use href="#i-sparkles"></use></svg> 300 câu · 9 chuyên đề</div>
+          </div>
+        </div>
+      </section>
+
+      <section class="container stats-strip" aria-label="Thống kê bộ đề">
+        <div class="stat-card"><span class="stat-ico stat-blue"><svg class="icon" aria-hidden="true"><use href="#i-list"></use></svg></span><div><strong id="statTotalQuestions">300</strong><span>Câu hỏi có đáp án</span></div></div>
+        <div class="stat-card"><span class="stat-ico stat-orange"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg></span><div><strong id="statTotalChapters">3</strong><span>Chương kiến thức</span></div></div>
+        <div class="stat-card"><span class="stat-ico stat-teal"><svg class="icon" aria-hidden="true"><use href="#i-target"></use></svg></span><div><strong id="statTotalSections">9</strong><span>Chuyên đề luyện tập</span></div></div>
+        <div class="stat-card"><span class="stat-ico stat-purple"><svg class="icon" aria-hidden="true"><use href="#i-trophy"></use></svg></span><div><strong id="statBestScore">--</strong><span>Điểm cao nhất của bạn</span></div></div>
+      </section>
+
+      <!-- ===================== CHƯƠNG TRÌNH ===================== -->
+      <section class="section container" id="chapters">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">Lộ trình ôn tập</span>
+            <h2>Chọn phần bạn muốn chinh phục</h2>
+            <p>Mỗi chương được chia thành các chuyên đề nhỏ. Học tới đâu chắc tới đó, hoặc thử sức với đề tổng hợp.</p>
+          </div>
+          <button type="button" class="btn btn-soft btn-md" data-action="open-setup" data-scope="all">
+            Ôn đề tổng hợp
+            <svg class="icon" aria-hidden="true"><use href="#i-arrow-right"></use></svg>
+          </button>
+        </div>
+        <div class="chapter-grid" id="chapterGrid"></div>
+      </section>
+
+      <!-- ===================== THI THỬ & LỊCH SỬ ===================== -->
+      <section class="section container dashboard-grid" id="history">
+        <article class="exam-promo">
+          <div class="promo-deco" aria-hidden="true"><span class="promo-ring"></span><span class="promo-ring promo-ring-2"></span></div>
+          <span class="promo-eyebrow"><svg class="icon" aria-hidden="true"><use href="#i-zap"></use></svg> Phòng thi thử</span>
+          <h2>Sẵn sàng bước vào phòng thi?</h2>
+          <p>Làm bài trong thời gian thực, không hiện đáp án trước khi nộp. Kết quả sẽ cho bạn biết chính xác mình đang ở đâu.</p>
+          <ul class="promo-list">
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Đồng hồ đếm ngược, tự động nộp khi hết giờ</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Đảo câu hỏi và đáp án, chấm điểm thang 10</li>
+            <li><svg class="icon" aria-hidden="true"><use href="#i-check"></use></svg>Thống kê theo chương và luyện lại câu sai</li>
+          </ul>
+          <div class="promo-actions">
+            <button type="button" class="btn btn-warm btn-lg" data-action="open-setup" data-mode="exam" data-scope="all">
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+              Vào phòng thi thử
+            </button>
+            <span class="promo-note">Miễn phí · Không cần đăng nhập</span>
+          </div>
+        </article>
+
+        <article class="history-card" id="historyCard">
+          <div class="history-head">
+            <div class="card-title-row">
+              <span class="stat-ico stat-blue"><svg class="icon" aria-hidden="true"><use href="#i-history"></use></svg></span>
+              <div><h3>Lịch sử làm bài</h3><p id="historySummary">Chưa có bài nào được hoàn thành.</p></div>
+            </div>
+            <button type="button" class="btn-text danger" id="clearHistoryBtn" hidden>
+              <svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg> Xóa lịch sử
+            </button>
+          </div>
+          <div class="history-list" id="historyList"></div>
+        </article>
+      </section>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <div class="footer-brand">
+            <span class="brand-mark brand-mark-sm"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><i></i></span>
+            <span><strong>ônthi.tin</strong> · Ôn tập Tin học đại cương</span>
+          </div>
+          <p>Nội dung biên soạn từ bộ 300 câu hỏi trắc nghiệm · Tiến độ được lưu trong trình duyệt của bạn.</p>
+        </div>
+      </footer>
+    </main>
+
+    <!-- ===================== PHÒNG LÀM BÀI ===================== -->
+    <section id="examView" class="view exam-view" hidden aria-label="Phòng làm bài">
+      <header class="exam-topbar">
+        <div class="exam-topbar-inner">
+          <button type="button" class="brand brand-sm" id="examHomeBtn" title="Về trang chủ" aria-label="Về trang chủ">
+            <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><i></i></span>
+            <span class="brand-name">ônthi<span>.tin</span></span>
+          </button>
+          <div class="exam-title-wrap">
+            <span class="mode-pill" id="examModePill">Thi thử</span>
+            <div class="exam-title-text"><strong id="examTitle">Bài làm</strong><small id="examSubtitle"></small></div>
+          </div>
+          <div class="exam-top-actions">
+            <button type="button" class="btn btn-soft btn-sm exam-palette-btn" id="paletteToggle" aria-controls="examSidebar" aria-expanded="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-grid"></use></svg><span>Bảng câu hỏi</span>
+            </button>
+            <div class="timer-pill" id="timerPill" title="Thời gian làm bài">
+              <svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg>
+              <span class="timer-value" id="timerText">00:00</span>
+              <small id="timerLabel">Còn lại</small>
+            </div>
+            <div class="exam-progress-top">
+              <span id="examProgressText">0/0 câu</span>
+              <div class="progress-track"><i id="examProgressBar" style="width:0%"></i></div>
+            </div>
+            <button type="button" class="btn btn-primary btn-sm" id="examSubmitTop">Nộp bài</button>
+            <button type="button" class="icon-btn" id="examExitBtn" title="Thoát khỏi bài làm" aria-label="Thoát khỏi bài làm">
+              <svg class="icon" aria-hidden="true"><use href="#i-exit"></use></svg>
+            </button>
+          </div>
+        </div>
+      </header>
+
+      <div class="exam-layout container-wide">
+        <main class="question-card" id="questionCard">
+          <div class="q-head">
+            <div class="q-title-wrap">
+              <span class="q-index" id="qIndex">Câu 1</span>
+              <span class="badge" id="qStatusBadge">Chưa trả lời</span>
+            </div>
+            <button type="button" class="flag-btn" id="qFlagBtn" aria-pressed="false">
+              <svg class="icon" aria-hidden="true"><use href="#i-bookmark"></use></svg>
+              <span id="qFlagText">Đánh dấu xem lại</span>
+            </button>
+          </div>
+          <div class="q-topic" id="qTopic"></div>
+          <div class="q-prompt" id="qPrompt"></div>
+          <div class="options" id="qOptions" role="radiogroup" aria-label="Các đáp án"></div>
+          <div class="feedback" id="qFeedback" hidden></div>
+          <div class="q-footer" id="qFooter"></div>
+        </main>
+
+        <aside class="exam-sidebar" id="examSidebar" aria-label="Bảng câu hỏi">
+          <div class="sidebar-head">
+            <div><h3>Bảng câu hỏi</h3><p id="sidebarProgress">Đã làm 0/0 câu</p></div>
+            <button type="button" class="icon-btn sidebar-close" id="sidebarClose" aria-label="Đóng bảng câu hỏi"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+          </div>
+          <div class="progress-track sidebar-progress"><i id="sidebarProgressBar" style="width:0%"></i></div>
+          <div class="palette-grid" id="paletteGrid"></div>
+          <div class="palette-legend" id="paletteLegend"></div>
+          <div class="sidebar-note" id="sidebarNote">
+            <svg class="icon" aria-hidden="true"><use href="#i-info"></use></svg>
+            <p>Bài làm được lưu tự động trên thiết bị này.</p>
+          </div>
+          <button type="button" class="btn btn-primary btn-block" id="examSubmitSide">Nộp bài</button>
+        </aside>
+      </div>
+      <div class="drawer-overlay" id="drawerOverlay" hidden></div>
+    </section>
+
+    <!-- ===================== KẾT QUẢ ===================== -->
+    <section id="resultView" class="view result-view" hidden aria-label="Kết quả bài làm">
+      <header class="site-header result-header">
+        <div class="container header-inner">
+          <a class="brand" href="#" data-action="home" aria-label="ônthi.tin — về trang chủ">
+            <span class="brand-mark"><svg class="icon" aria-hidden="true"><use href="#i-book"></use></svg><i></i></span>
+            <span class="brand-name">ônthi<span>.tin</span></span>
+          </a>
+          <span class="result-header-label">Kết quả bài làm</span>
+          <button type="button" class="btn btn-ghost btn-sm" data-action="home">
+            <svg class="icon" aria-hidden="true"><use href="#i-home"></use></svg>
+            Về trang chủ
+          </button>
+        </div>
+      </header>
+      <div class="container result-shell">
+        <section id="resultHero" aria-label="Tổng quan kết quả"></section>
+        <section class="review-section" id="reviewSection">
+          <div class="review-head">
+            <div>
+              <span class="eyebrow">Xem lại bài làm</span>
+              <h2>Câu nào đúng, câu nào cần ôn lại?</h2>
+              <p>Đáp án đúng được tô xanh, lựa chọn chưa đúng của bạn được tô đỏ.</p>
+            </div>
+          </div>
+          <div class="review-toolbar">
+            <div class="filter-tabs" id="reviewTabs" role="tablist" aria-label="Lọc câu hỏi"></div>
+            <span class="review-count" id="reviewCount"></span>
+          </div>
+          <div class="review-list" id="reviewList"></div>
+        </section>
+      </div>
+    </section>
+  </div>
+
+  <!-- ===================== HỘP THOẠI THIẾT LẬP ===================== -->
+  <dialog id="setupDialog" class="modal modal-setup" aria-labelledby="setupTitle">
+    <form method="dialog" class="modal-card" id="setupForm" novalidate>
+      <div class="modal-head">
+        <div>
+          <span class="eyebrow">Thiết lập bài làm</span>
+          <h2 id="setupTitle">Bắt đầu ôn tập</h2>
+          <p>Chọn phạm vi, số câu và hình thức phù hợp với bạn.</p>
+        </div>
+        <button type="button" class="icon-btn" data-close-dialog="setupDialog" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-x"></use></svg></button>
+      </div>
+      <div class="modal-body">
+        <div class="form-block">
+          <label class="form-label" for="scopeSelect">Phạm vi ôn tập</label>
+          <div class="scope-quick" id="scopeQuick"></div>
+          <div class="select-wrap">
+            <select id="scopeSelect" class="select"></select>
+            <svg class="icon" aria-hidden="true"><use href="#i-chevron-down"></use></svg>
+          </div>
+        </div>
+
+        <div class="form-block">
+          <span class="form-label">Số câu hỏi <em id="scopeAvailable"></em></span>
+          <div class="segmented" id="countOptions" role="group" aria-label="Số câu hỏi"></div>
+        </div>
+
+        <div class="form-block">
+          <span class="form-label">Hình thức làm bài</span>
+          <div class="mode-choices" id="modeChoices">
+            <label class="mode-choice">
+              <input type="radio" name="setupMode" value="practice" checked>
+              <span class="mode-choice-body">
+                <span class="mode-ico"><svg class="icon" aria-hidden="true"><use href="#i-edit"></use></svg></span>
+                <span><strong>Luyện tập</strong><small>Kiểm tra từng câu, biết đáp án ngay</small></span>
+              </span>
+            </label>
+            <label class="mode-choice">
+              <input type="radio" name="setupMode" value="exam">
+              <span class="mode-choice-body">
+                <span class="mode-ico"><svg class="icon" aria-hidden="true"><use href="#i-clock"></use></svg></span>
+                <span><strong>Thi thử</strong><small>Tính giờ, chấm điểm sau khi nộp</small></span>
+              </span>
+            </label>
+          </div>
+        </div>
+
+        <div class="form-block" id="timeBlock" hidden>
+          <span class="form-label">Thời gian làm bài</span>
+          <div class="segmented" id="timeOptions" role="group" aria-label="Thời gian làm bài"></div>
+        </div>
+
+        <div class="form-block">
+          <span class="form-label">Tùy chọn thêm</span>
+          <div class="toggle-list">
+            <label class="toggle-row">
+              <span><strong>Đảo thứ tự câu hỏi</strong><small>Câu hỏi được xáo trộn ngẫu nhiên mỗi lần làm.</small></span>
+              <input type="checkbox" id="shuffleQuestions" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+            <label class="toggle-row">
+              <span><strong>Đảo thứ tự đáp án</strong><small>Các lựa chọn A, B, C, D được xáo trộn mỗi câu.</small></span>
+              <input type="checkbox" id="shuffleOptions" checked>
+              <span class="switch" aria-hidden="true"></span>
+            </label>
+          </div>
+        </div>
+
+        <div class="setup-summary" id="setupSummary"></div>
+      </div>
+      <div class="modal-foot">
+        <button type="button" class="btn btn-ghost" data-close-dialog="setupDialog">Hủy</button>
+        <button type="submit" class="btn btn-primary btn-lg" id="setupStartBtn">Bắt đầu luyện tập</button>
+      </div>
+    </form>
+  </dialog>
+
+  <!-- ===================== HỘP THOẠI NỘP BÀI ===================== -->
+  <dialog id="submitDialog" class="modal" aria-labelledby="submitTitle">
+    <div class="modal-card modal-sm">
+      <span class="confirm-ico confirm-ico-blue"><svg class="icon" aria-hidden="true"><use href="#i-check-circle"></use></svg></span>
+      <h2 id="submitTitle">Nộp bài?</h2>
+      <p id="submitDesc" class="modal-desc"></p>
+      <div class="submit-summary" id="submitSummary"></div>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="submitDialog">Tiếp tục làm bài</button>
+        <button type="button" class="btn btn-primary" id="confirmSubmitBtn">Nộp bài &amp; xem kết quả</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================== HỘP THOẠI THOÁT ===================== -->
+  <dialog id="exitDialog" class="modal" aria-labelledby="exitTitle">
+    <div class="modal-card modal-sm">
+      <span class="confirm-ico confirm-ico-orange"><svg class="icon" aria-hidden="true"><use href="#i-exit"></use></svg></span>
+      <h2 id="exitTitle">Thoát khỏi bài làm?</h2>
+      <p class="modal-desc">Bài làm sẽ được lưu trên thiết bị này. Bạn có thể quay lại làm tiếp bất cứ lúc nào.</p>
+      <div class="modal-actions modal-actions-stack">
+        <button type="button" class="btn btn-primary btn-block" id="exitSaveBtn">Lưu &amp; thoát</button>
+        <button type="button" class="btn btn-ghost btn-block" data-close-dialog="exitDialog">Ở lại làm bài</button>
+        <button type="button" class="btn-text danger" id="exitDiscardBtn">Thoát và không lưu bài làm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- ===================== HỘP THOẠI XÁC NHẬN CHUNG ===================== -->
+  <dialog id="confirmDialog" class="modal" aria-labelledby="confirmTitle">
+    <div class="modal-card modal-sm">
+      <span class="confirm-ico confirm-ico-red" id="confirmIcon"><svg class="icon" aria-hidden="true"><use href="#i-trash"></use></svg></span>
+      <h2 id="confirmTitle">Xác nhận</h2>
+      <p id="confirmDesc" class="modal-desc"></p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-ghost" data-close-dialog="confirmDialog">Hủy</button>
+        <button type="button" class="btn btn-danger" id="confirmActionBtn">Xác nhận</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
